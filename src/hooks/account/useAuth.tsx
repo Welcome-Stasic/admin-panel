@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { API } from "../../axios";
 import { userKeys } from "../keys";
 import { useStore } from "../../store/storeProvider";
-import type { UserProfile } from "../../types/user";
+import type { UserDto } from "../../types/user";
 
 export const useAuth = () => {
   const queryClient = useQueryClient();
@@ -12,7 +12,7 @@ export const useAuth = () => {
     mutationFn: API.auth.signIn,
     onSuccess: async () => {
       try {
-        const user = await queryClient.fetchQuery<UserProfile>({
+        const user = await queryClient.fetchQuery<UserDto>({
           queryKey: userKeys.profile(),
           queryFn: API.auth.getCurrentUser,
         });

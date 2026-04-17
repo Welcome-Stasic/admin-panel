@@ -1,9 +1,9 @@
 import { makeAutoObservable } from "mobx";
-import type { UserProfile } from "../../../types/user";
+import type { UserDto } from "../../../types/user";
 import { storage } from "../../lib/localStorage";
 
 class ManagerStore {
-  user: UserProfile | null = null;
+  user: UserDto | null = null;
 
   constructor() {
     makeAutoObservable(this);
@@ -11,7 +11,7 @@ class ManagerStore {
   }
 
   private loadUser() {
-    this.user = storage.get<UserProfile | null>("currentUser", null);
+    this.user = storage.get<UserDto | null>("currentUser", null);
   }
 
   private saveUser() {
@@ -22,7 +22,7 @@ class ManagerStore {
     }
   }
 
-  setUser = (user: UserProfile | null) => {
+  setUser = (user: UserDto | null) => {
     this.user = user;
     this.saveUser();
   };

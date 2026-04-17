@@ -13,7 +13,8 @@ export const FormSection = ({ data }: { data?: EventItem }) => {
     handleChange,
     handleSkillsChange,
     handleSubmit,
-    handleDelete,
+    handleTextareaChange,
+    handleInputChange,
     isSubmit,
     isDelete,
   } = useEventForm(data);
@@ -23,7 +24,6 @@ export const FormSection = ({ data }: { data?: EventItem }) => {
   const renderField = (field: IField) => {
     const props = {
       name: field.name,
-      onChange: field.type === "skills" ? handleSkillsChange : handleChange,
       value:
         field.type === "skills"
           ? (formData.hardSkills || []).join(", ")
@@ -33,13 +33,13 @@ export const FormSection = ({ data }: { data?: EventItem }) => {
 
     switch (field.type) {
       case "textarea":
-        return <S.Textarea {...props} />;
+        return <S.Textarea {...props} onChange={handleTextareaChange} />;
       case "datetime-local":
-        return <S.Input type="datetime-local" {...props} />;
+        return <S.Input type="datetime-local" {...props} onChange={handleInputChange}/>;
       case "skills":
-        return <S.Input type="text" {...props} />;
+        return <S.Input type="text" {...props} onChange={handleSkillsChange}/>;
       default:
-        return <S.Input type="text" {...props} />;
+        return <S.Input type="text" {...props} onChange={handleInputChange}/>;
     }
   };
 

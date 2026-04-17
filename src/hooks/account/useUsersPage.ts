@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useUsers } from "./useUsers";
-import type { UserDto, UserFormValues, UsersFilters } from "../../types/user";
+import type { UserDto, UsersFilters } from "../../types/user";
 import { getMockProject, mapUserToTableRow } from "../../types/user.mappers";
 
 const ITEMS_PER_PAGE = 10;

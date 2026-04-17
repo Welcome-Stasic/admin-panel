@@ -23,7 +23,7 @@ export const changeEventById = async (
   await apiClient.put(`${UPDATE_EVENT}/${id}`, data);
   return data;
 };
-export const createEvent = async (data: FormValues): Promise<FormValues> => {
+export const createEvent = async (data: FormValues): Promise<EventItem> => {
   const response = await apiClient.post(CREATE_EVENT, data);
   return response.data;
 };

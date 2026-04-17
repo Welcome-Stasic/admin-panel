@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { useState } from "react";
+import { useState, type ChangeEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import type { FormValues, EventItem } from "../../types/events";
 import { useCreateEvent } from "./useCreateEvent";
@@ -30,7 +30,13 @@ export const useEventForm = (initialData?: EventItem) => {
     }
     return defaultValues;
   });
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
+    handleChange(e);
+  };
 
+  const handleTextareaChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
+    handleChange(e);
+  };
   const isSubmit = createMutation.isPending || updateMutation.isPending;
 
   const handleChange = (
@@ -88,6 +94,8 @@ export const useEventForm = (initialData?: EventItem) => {
     handleSkillsChange,
     handleSubmit,
     handleDelete,
+    handleTextareaChange,
+    handleInputChange,
     isSubmit,
     isDelete: deleteMutation.isPending,
   };
