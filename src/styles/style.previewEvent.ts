@@ -5,7 +5,7 @@ export const PreviewPageWrapper = styled.div`
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  padding: 10px 40px 0px 40px;
+  padding: 10px 0px 0px 0px;
 `;
 
 export const PreviewContent = styled.div`

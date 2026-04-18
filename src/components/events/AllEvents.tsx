@@ -58,7 +58,7 @@ const AllEvents = observer(() => {
         onClickFilter={() => setIsFilterOpen(true)}
         onClickAddModal={() => navigate("/events/create")}
       />
-      <ContentWrapper>
+      <ContentWrapper style={{ margin: "0px auto" }}>
         <TypeEventsContainer>
           <TypesEvent>
             {allTypes.map((type) => (

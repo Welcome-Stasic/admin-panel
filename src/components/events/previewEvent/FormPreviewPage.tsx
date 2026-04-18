@@ -11,7 +11,7 @@ export const FormPreviewPage = () => {
   return (
     <PageContainer>
       <HeaderEvent title={event?.type ? event?.type : ""} />
-      <ContentWrapper>
+      <ContentWrapper style={{ margin: "0px auto" }}>
         <EventPreview event={event} />
       </ContentWrapper>
     </PageContainer>
