@@ -1,23 +1,19 @@
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useStore } from "../../../store/storeProvider";
-import { PageContainer } from "../../../styles/global";
+import { ContentWrapper, PageContainer } from "../../../styles/global";
 import { HeaderEvent } from "../eventForm/HeaderEvent";
-import { useEventForm } from "../../../hooks/events/useEventForm";
+import { EventPreview } from "./EventPreview.tsx";
 
 export const FormPreviewPage = () => {
   const { id } = useParams<{ id: string }>();
   const { eventsStore } = useStore();
   const event = eventsStore.getEventById(id ? id : "");
-  const { handleDelete } = useEventForm(event);
-  const navigate = useNavigate();
-  const handleEdit = () => {
-    navigate("edit");
-  };
   return (
     <PageContainer>
-      <HeaderEvent title="" />
-      <button onClick={handleDelete}>Удалить</button>
-      <button onClick={handleEdit}>Редактировать</button>
+      <HeaderEvent title={event?.type ? event?.type : ""} />
+      <ContentWrapper>
+        <EventPreview event={event} />
+      </ContentWrapper>
     </PageContainer>
   );
 };

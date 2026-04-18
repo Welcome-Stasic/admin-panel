@@ -1,4 +1,4 @@
-import { useEventForm } from "../../../hooks/events/useEventForm";
+import { useEventForm } from "../../../hooks/events/useEventForm.ts";
 import {
   eventFieldsConfig,
   eventTypeMap,
@@ -12,9 +12,9 @@ export const FormSection = ({ data }: { data?: EventItem }) => {
     formData,
     handleChange,
     handleSkillsChange,
-    handleSubmit,
     handleTextareaChange,
     handleInputChange,
+    handleSubmit,
     isSubmit,
     isDelete,
   } = useEventForm(data);
@@ -24,6 +24,7 @@ export const FormSection = ({ data }: { data?: EventItem }) => {
   const renderField = (field: IField) => {
     const props = {
       name: field.name,
+      onChange: field.type === "skills" ? handleSkillsChange : handleChange,
       value:
         field.type === "skills"
           ? (formData.hardSkills || []).join(", ")
@@ -35,11 +36,17 @@ export const FormSection = ({ data }: { data?: EventItem }) => {
       case "textarea":
         return <S.Textarea {...props} onChange={handleTextareaChange} />;
       case "datetime-local":
-        return <S.Input type="datetime-local" {...props} onChange={handleInputChange}/>;
+        return (
+          <S.Input
+            type="datetime-local"
+            {...props}
+            onChange={handleInputChange}
+          />
+        );
       case "skills":
-        return <S.Input type="text" {...props} onChange={handleSkillsChange}/>;
+        return <S.Input type="text" {...props} onChange={handleSkillsChange} />;
       default:
-        return <S.Input type="text" {...props} onChange={handleInputChange}/>;
+        return <S.Input type="text" {...props} onChange={handleInputChange} />;
     }
   };
 
@@ -51,7 +58,7 @@ export const FormSection = ({ data }: { data?: EventItem }) => {
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
-        paddingBottom: "151px",
+        // paddingBottom: "151px",
         marginTop: "80px",
       }}
       onSubmit={handleSubmit}

@@ -1,6 +1,6 @@
 import React from "react";
 
-import { PageContainer } from "../styles/global";
+import { ContentWrapper, PageContainer } from "../styles/global";
 import FilterModal from "./FilterModal";
 import { HeaderPage } from "./HeaderPage";
 
@@ -9,33 +9,33 @@ import { UsersPagination } from "./users/UsersPagination";
 import { useUsersPage } from "../hooks/account/useUsersPage";
 import { Loader } from "./loader";
 
-// import AddUserModal from "./AddStudentModal";
-// import UserModal from "./StudentModal";
+import StudentModal from "./StudentModal";
 
 const UsersPage: React.FC = () => {
   const {
     currentRows,
     totalPages,
     currentPage,
-    // selectedUser,
+
     isLoading,
     error,
-    isFilterOpen,
-    // isAddModalOpen,
-    // isUserModalOpen,
+
     filters,
-    applyFilters,
+    isFilterOpen,
+
+    isUserModalOpen,
+    modalMode,
+    selectedUserId,
+
     openFilterModal,
     closeFilterModal,
-    openAddModal,
-    // closeAddModal,
-    openUserModal,
-    // closeUserModal,
+    applyFilters,
+
+    openCreateModal,
+    openDetailsModal,
+    closeUserModal,
 
     handlePageChange,
-    // handleDeleteUser,
-    // handleSaveUser,
-    // handleAddUser,
   } = useUsersPage();
 
   return (
@@ -44,44 +44,37 @@ const UsersPage: React.FC = () => {
         title="Пользователи"
         textButton="Добавить пользователя"
         onClickFilter={openFilterModal}
-        onClickAddModal={openAddModal}
+        onClickAddModal={openCreateModal} // 🔥
       />
 
       {isLoading && <Loader />}
       {error && <div>{error}</div>}
 
-      {!isLoading && !error && (
-        <>
-          <UsersTable rows={currentRows} onRowClick={openUserModal} />
+      <ContentWrapper style={{ margin: "0 auto" }}>
+        {!isLoading && !error && (
+          <>
+            <UsersTable rows={currentRows} onRowClick={openDetailsModal} />
 
-          <UsersPagination
-            totalPages={totalPages}
-            currentPage={currentPage}
-            onPageChange={handlePageChange}
-          />
-        </>
-      )}
-
-      <FilterModal
-        isOpen={isFilterOpen}
-        value={filters}
-        onClose={closeFilterModal}
-        onApply={applyFilters}
-      />
-
-      {/* <UserModal
-        isOpen={isUserModalOpen}
-        onClose={closeUserModal}
-        user={selectedUser}
-        onSave={handleSaveUser}
-        onDelete={handleDeleteUser}
-      /> */}
-
-      {/* <AddUserModal
-        isOpen={isAddModalOpen}
-        onClose={closeAddModal}
-        onAddUser={handleAddUser}
-      /> */}
+            <UsersPagination
+              totalPages={totalPages}
+              currentPage={currentPage}
+              onPageChange={handlePageChange}
+            />
+          </>
+        )}
+        <FilterModal
+          isOpen={isFilterOpen}
+          value={filters}
+          onClose={closeFilterModal}
+          onApply={applyFilters}
+        />
+        <StudentModal
+          isOpen={isUserModalOpen}
+          onClose={closeUserModal}
+          mode={modalMode}
+          studentId={selectedUserId}
+        />
+      </ContentWrapper>
     </PageContainer>
   );
 };

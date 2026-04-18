@@ -22,7 +22,12 @@ export const useEventForm = (initialData?: EventItem) => {
   const createMutation = useCreateEvent();
   const updateMutation = useChangeEvent();
   const deleteMutation = useDeleteEvent();
-
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
+    handleChange(e);
+  };
+  const handleTextareaChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
+    handleChange(e);
+  };
   const [formData, setFormData] = useState<FormValues>(() => {
     if (initialData) {
       const { id, ...rest } = initialData;
@@ -30,13 +35,7 @@ export const useEventForm = (initialData?: EventItem) => {
     }
     return defaultValues;
   });
-  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
-    handleChange(e);
-  };
 
-  const handleTextareaChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
-    handleChange(e);
-  };
   const isSubmit = createMutation.isPending || updateMutation.isPending;
 
   const handleChange = (
@@ -92,10 +91,10 @@ export const useEventForm = (initialData?: EventItem) => {
     formData,
     handleChange,
     handleSkillsChange,
-    handleSubmit,
-    handleDelete,
     handleTextareaChange,
     handleInputChange,
+    handleSubmit,
+    handleDelete,
     isSubmit,
     isDelete: deleteMutation.isPending,
   };

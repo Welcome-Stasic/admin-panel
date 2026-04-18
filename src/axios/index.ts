@@ -1,5 +1,5 @@
 import { getCurrentUser, signIn, signOut } from "./requests/auth";
-import { getAllUsers } from "./requests/users";
+import { deleteUserById, getAllUsers, getUserById, registerUser, updateUser } from "./requests/users";
 import {
   changeEventById,
   createEvent,
@@ -16,6 +16,10 @@ export const API = {
   },
   users: {
     getAllUsers,
+    getUserById,
+    updateUser,
+    registerUser,
+    deleteUserById
   },
   events: {
     getEvents,

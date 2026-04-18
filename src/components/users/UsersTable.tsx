@@ -8,7 +8,6 @@ export const TableWrapper = styled.div`
   border: 1px solid #aad3ff;
   border-radius: 12px;
   overflow: auto;
-  margin-top: 25px;
 `;
 
 export const StyledTable = styled.table`
@@ -116,7 +115,9 @@ export const UsersTable: React.FC<UsersTableProps> = ({ rows, onRowClick }) => {
           {rows.map((row) => (
             <Tr
               key={row.id}
-              onClick={() => onRowClick(row.id)}
+              onClick={() => {
+                onRowClick(row.id);
+              }}
               style={{ cursor: "pointer" }}
             >
               <Td>{row.fio}</Td>
