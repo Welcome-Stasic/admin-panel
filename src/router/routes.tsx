@@ -56,7 +56,6 @@ const ProtectedRoute = () => {
 
   return <Outlet />;
 };
-
 export const routes = [
   {
     path: "/login",
@@ -68,36 +67,15 @@ export const routes = [
       {
         element: <Layout />,
         children: [
-          {
-            path: "/users",
-            element: <UsersPage />,
-          },
-          {
-            path: "/events",
-            element: <AllEvents />,
-          },
-          {
-            path: "/events/:id",
-            element: <FormPreviewPage />,
-          },
-          {
-            path: "/events/:id/edit",
-            element: <FormEventPage />,
-          },
-          {
-            path: "/events/create",
-            element: <FormEventPage />,
-          },
-          {
-            path: "/managers",
-            element: <div style={{ padding: "40px" }}>Страница Менеджеры</div>,
-          },
-          {
-            path: "/settings",
-            element: <div style={{ padding: "40px" }}>Страница Настройки</div>,
-          },
+          { path: "/users", element: <UsersPage /> },
+          { path: "/events", element: <AllEvents /> },
+          { path: "/managers", element: <div style={{ padding: "40px" }}>Страница Менеджеры</div> },
+          { path: "/settings", element: <div style={{ padding: "40px" }}>Страница Настройки</div> },
         ],
       },
+      { path: "/events/create", element: <FormEventPage /> },
+      { path: "/events/:id", element: <FormPreviewPage /> }, 
+      { path: "/events/:id/edit", element: <FormEventPage /> },
     ],
   },
   {
