@@ -25,7 +25,7 @@ export const EventsTimer = styled.div`
 `;
 export const EventCardContainer = styled.div`
   min-width: 360px;
-  max-width: 368px;
+  max-width: 360px;
   border-radius: 24px;
   overflow: hidden;
   box-shadow:
@@ -76,6 +76,9 @@ export const EventInfo = styled.div`
 `;
 
 export const EventTitle = styled.div`
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: 1rem;
   font-weight: 600;
   margin-bottom: 2px;

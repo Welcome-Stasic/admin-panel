@@ -1,50 +1,28 @@
-import { useStore } from "../../store/storeProvider";
+// components/events/AllEvents.tsx
 import { observer } from "mobx-react-lite";
-import { useEvents } from "../../hooks/events/useEvents.ts";
 import { Loader } from "../loader";
 import { EventSection } from "./EventSection";
 import { ContentWrapper, PageContainer } from "../../styles/global";
 import { HeaderPage } from "../HeaderPage";
 import { Pagination } from "../Pagination";
 import { EventsContainer } from "../../styles/styles.events";
-import { useState, useCallback, useMemo, useEffect } from "react";
 import styled from "@emotion/styled";
-import { useQueryState } from "nuqs";
 import { FilterModalEvents } from "./modal/FilterModalEvents";
-import { useNavigate } from "react-router-dom";
+import { useAllEvents } from "../../hooks/events/useAllEvents";
 
 const AllEvents = observer(() => {
-  const { isLoading } = useEvents();
-  const { eventsStore } = useStore();
-  const navigate = useNavigate();
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
-  const [typeItems, setTypeItems] = useQueryState("type", {
-    defaultValue: "События",
-  });
-
-  useEffect(() => {
-    eventsStore.setCurrentType(typeItems || "События");
-  }, [typeItems, eventsStore]);
-
-  const allTypes = useMemo(
-    () => [
-      "Все",
-      "События",
-      "Конкурс",
-      "Олимпиада",
-      "Стажировка",
-      "Вакансия",
-      "Архив",
-    ],
-    [],
-  );
-
-  const handleType = useCallback(
-    (type: string) => {
-      setTypeItems(type);
-    },
-    [setTypeItems],
-  );
+  const {
+    isLoading,
+    isFilterOpen,
+    typeItems,
+    allTypes,
+    displayEvents,
+    handleType,
+    openFilter,
+    closeFilter,
+    goToCreateEvent,
+    eventsStore,
+  } = useAllEvents();
 
   if (isLoading) {
     return <Loader />;
@@ -55,8 +33,8 @@ const AllEvents = observer(() => {
       <HeaderPage
         title="Ивенты"
         textButton="Создать ивент"
-        onClickFilter={() => setIsFilterOpen(true)}
-        onClickAddModal={() => navigate("/events/create")}
+        onClickFilter={openFilter}
+        onClickAddModal={goToCreateEvent}
       />
       <ContentWrapper style={{ margin: "0px auto" }}>
         <TypeEventsContainer>
@@ -73,20 +51,21 @@ const AllEvents = observer(() => {
           </TypesEvent>
         </TypeEventsContainer>
         <EventsContainer>
-          <EventSection events={eventsStore.filteredEvents} />
+          <EventSection events={displayEvents} />
         </EventsContainer>
-        <Pagination />
-
-        <FilterModalEvents
-          isOpen={isFilterOpen}
-          onClose={() => setIsFilterOpen(false)}
+        <Pagination
+          totalPages={eventsStore.totalPages}
+          currentPage={eventsStore.currentPage}
+          onPageChange={(page) => eventsStore.setPage(page)}
         />
+        <FilterModalEvents isOpen={isFilterOpen} onClose={closeFilter} />
       </ContentWrapper>
     </PageContainer>
   );
 });
 
 export default AllEvents;
+
 const TypeEventsContainer = styled.div`
   display: flex;
   width: 100%;

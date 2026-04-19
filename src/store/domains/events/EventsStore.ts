@@ -6,7 +6,9 @@ class EventsStore {
   filterTypes: string[] = [];
   filterStartDate: string = "";
   filterEndDate: string = "";
-  currentType: string = "События";
+  currentType: string = "Все";
+  currentPage: number = 1;
+  itemsPerPage: number = 6;
 
   constructor() {
     makeAutoObservable(this);
@@ -66,9 +68,6 @@ class EventsStore {
 
     return result;
   }
-  setCurrentType(type: string) {
-    this.currentType = type;
-  }
   getEventById(id: string): EventItem | undefined {
     return this.events.find((i) => i.id === id);
   }
@@ -93,6 +92,38 @@ class EventsStore {
     return this.events.filter(
       (event) => new Date(event.startDate).getTime() < now,
     );
+  }
+
+  nextPage() {
+    if (this.currentPage < this.totalPages) {
+      this.currentPage++;
+    }
+  }
+
+  prevPage() {
+    if (this.currentPage > 1) {
+      this.currentPage--;
+    }
+  }
+  get totalPages() {
+    return Math.ceil(this.filteredEvents.length / this.itemsPerPage);
+  }
+
+  get paginatedEvents() {
+    const start = (this.currentPage - 1) * this.itemsPerPage;
+    const end = start + this.itemsPerPage;
+    return this.filteredEvents.slice(start, end);
+  }
+
+  setCurrentType(type: string) {
+    this.currentType = type;
+    this.currentPage = 1;
+  }
+
+  setPage(page: number) {
+    if (page >= 1 && page <= this.totalPages) {
+      this.currentPage = page;
+    }
   }
 }
 export default EventsStore;

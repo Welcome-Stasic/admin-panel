@@ -1,13 +1,29 @@
 import * as S from "../styles/styles.pagination";
 
-export const Pagination = () => {
+interface PaginationProps {
+  totalPages: number;
+  currentPage: number;
+  onPageChange: (page: number) => void;
+}
+
+export const Pagination = ({
+  totalPages,
+  currentPage,
+  onPageChange,
+}: PaginationProps) => {
+  if (totalPages <= 1) return null;
+
+  const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+
   return (
     <S.Pagination>
-      <S.Dot active />
-      <S.Dot />
-      <S.Dot />
-      <S.Dot />
-      <S.Dot />
+      {pages.map((page) => (
+        <S.Dot
+          key={page}
+          active={page === currentPage}
+          onClick={() => onPageChange(page)}
+        />
+      ))}
     </S.Pagination>
   );
 };

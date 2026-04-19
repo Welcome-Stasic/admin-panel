@@ -21,9 +21,7 @@ const matchesFilters = (user: UserDto, filters: UsersFilters): boolean => {
 
   const matchesDirection =
     filters.directions.length === 0 ||
-    user.directions.some((direction) =>
-      filters.directions.includes(direction)
-    );
+    user.directions.some((direction) => filters.directions.includes(direction));
 
   return matchesProject && matchesCourse && matchesDirection;
 };
@@ -40,12 +38,12 @@ export const useUsersPage = () => {
     typeof error.message === "string"
       ? error.message
       : error
-      ? "Ошибка загрузки"
-      : null;
+        ? "Ошибка загрузки"
+        : null;
 
   const [filters, setFilters] = useState<UsersFilters>(defaultFilters);
-  const [currentPage, setCurrentPage] = useState(0);
-
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState("");
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   const [isUserModalOpen, setIsUserModalOpen] = useState(false);
@@ -54,20 +52,17 @@ export const useUsersPage = () => {
 
   const filteredUsers = useMemo(
     () => users.filter((user) => matchesFilters(user, filters)),
-    [users, filters]
+    [users, filters],
   );
 
   const tableRows = useMemo(
     () => filteredUsers.map(mapUserToTableRow),
-    [filteredUsers]
+    [filteredUsers],
   );
 
   const totalPages = Math.ceil(tableRows.length / ITEMS_PER_PAGE);
-  const startIndex = currentPage * ITEMS_PER_PAGE;
-  const currentRows = tableRows.slice(
-    startIndex,
-    startIndex + ITEMS_PER_PAGE
-  );
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const currentRows = tableRows.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
   const openCreateModal = () => {
     setModalMode("create");
@@ -91,11 +86,11 @@ export const useUsersPage = () => {
 
   const applyFilters = (nextFilters: UsersFilters) => {
     setFilters(nextFilters);
-    setCurrentPage(0);
+    setCurrentPage(1);
   };
 
   const handlePageChange = (page: number) => {
-    if (page < 0 || page >= totalPages) return;
+    if (page < 1 || page > totalPages) return;
     setCurrentPage(page);
   };
 

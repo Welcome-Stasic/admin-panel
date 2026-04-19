@@ -10,6 +10,7 @@ import { useUsersPage } from "../hooks/account/useUsersPage";
 import { Loader } from "./loader";
 
 import StudentModal from "./StudentModal";
+import { Pagination } from "./Pagination";
 
 const UsersPage: React.FC = () => {
   const {
@@ -55,7 +56,7 @@ const UsersPage: React.FC = () => {
           <>
             <UsersTable rows={currentRows} onRowClick={openDetailsModal} />
 
-            <UsersPagination
+            <Pagination
               totalPages={totalPages}
               currentPage={currentPage}
               onPageChange={handlePageChange}

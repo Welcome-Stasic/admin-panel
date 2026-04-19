@@ -9,6 +9,7 @@ export const PageContainer = styled.div`
 `;
 
 export const ContentWrapper = styled.div`
+  height: 66dvh;
   max-width: 1120px;
   margin-bottom: 120px;
 `;
