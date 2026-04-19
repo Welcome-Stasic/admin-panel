@@ -5,6 +5,8 @@ import type { FormValues, EventItem } from "../../types/events";
 import { useCreateEvent } from "./useCreateEvent";
 import { useChangeEvent } from "./useChangeEvent";
 import { useDeleteEvent } from "./useDeleteEvent";
+import { formatDateRange } from "../../utils/formatDateRange";
+import { formatDate } from "../../utils/formatDate";
 
 const defaultValues: FormValues = {
   title: "",
@@ -22,6 +24,12 @@ export const useEventForm = (initialData?: EventItem) => {
   const createMutation = useCreateEvent();
   const updateMutation = useChangeEvent();
   const deleteMutation = useDeleteEvent();
+  let dateTimeDisplay = "";
+    if (initialData?.endDate) {
+      dateTimeDisplay = formatDateRange(initialData.startDate, initialData.endDate);
+    } else if (initialData?.startDate) {
+      dateTimeDisplay = formatDate(initialData.startDate);
+    }
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     handleChange(e);
   };
@@ -35,6 +43,7 @@ export const useEventForm = (initialData?: EventItem) => {
     }
     return defaultValues;
   });
+  
 
   const isSubmit = createMutation.isPending || updateMutation.isPending;
 
@@ -58,6 +67,7 @@ export const useEventForm = (initialData?: EventItem) => {
     startDate: data.startDate ? new Date(data.startDate).toISOString() : "",
     endDate: data.endDate ? new Date(data.endDate).toISOString() : "",
   });
+  
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -86,6 +96,10 @@ export const useEventForm = (initialData?: EventItem) => {
       navigate(-1);
     }
   };
+    const handleEdit = () => {
+      navigate("edit");
+    };
+  
 
   return {
     formData,
@@ -95,7 +109,9 @@ export const useEventForm = (initialData?: EventItem) => {
     handleInputChange,
     handleSubmit,
     handleDelete,
+    handleEdit,
     isSubmit,
     isDelete: deleteMutation.isPending,
+    dateTimeDisplay,
   };
 };

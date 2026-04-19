@@ -1,25 +1,11 @@
 import type { EventItem } from "../../../types/events";
 import * as S from "../../../styles/login.style";
 import * as E from "../../../styles/style.previewEvent";
-import { useNavigate } from "react-router-dom";
 import { useEventForm } from "../../../hooks/events/useEventForm";
-import { formatDateRange } from "../../../utils/formatDateRange";
-import { formatDate } from "../../../utils/formatDate";
 import styled from "@emotion/styled";
 
 export const EventPreview = ({ event }: { event: EventItem | undefined }) => {
-  const { handleDelete } = useEventForm(event);
-  const navigate = useNavigate();
-  const handleEdit = () => {
-    navigate("edit");
-  };
-
-  let dateTimeDisplay = "";
-  if (event?.endDate) {
-    dateTimeDisplay = formatDateRange(event.startDate, event.endDate);
-  } else if (event?.startDate) {
-    dateTimeDisplay = formatDate(event.startDate);
-  }
+  const { handleDelete, handleEdit, dateTimeDisplay } = useEventForm(event);
 
   return (
     <E.PreviewPageWrapper>
