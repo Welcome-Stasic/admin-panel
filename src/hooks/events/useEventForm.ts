@@ -1,7 +1,12 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { useState, type ChangeEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import type { FormValues, EventItem } from "../../types/events";
+import {
+  type FormValues,
+  type EventItem,
+  type EventFormErrors,
+  isRequiredField,
+} from "../../types/events";
 import { useCreateEvent } from "./useCreateEvent";
 import { useChangeEvent } from "./useChangeEvent";
 import { useDeleteEvent } from "./useDeleteEvent";
@@ -17,19 +22,23 @@ const defaultValues: FormValues = {
   organization: "",
   hardSkills: [],
   position: "",
+  createdAt: "",
 };
-
 export const useEventForm = (initialData?: EventItem) => {
   const navigate = useNavigate();
   const createMutation = useCreateEvent();
   const updateMutation = useChangeEvent();
   const deleteMutation = useDeleteEvent();
+  const [errors, setErrors] = useState<EventFormErrors>({});
   let dateTimeDisplay = "";
-    if (initialData?.endDate) {
-      dateTimeDisplay = formatDateRange(initialData.startDate, initialData.endDate);
-    } else if (initialData?.startDate) {
-      dateTimeDisplay = formatDate(initialData.startDate);
-    }
+  if (initialData?.endDate) {
+    dateTimeDisplay = formatDateRange(
+      initialData.startDate,
+      initialData.endDate,
+    );
+  } else if (initialData?.startDate) {
+    dateTimeDisplay = formatDate(initialData.startDate);
+  }
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     handleChange(e);
   };
@@ -39,11 +48,59 @@ export const useEventForm = (initialData?: EventItem) => {
   const [formData, setFormData] = useState<FormValues>(() => {
     if (initialData) {
       const { id, ...rest } = initialData;
-      return rest;
+      return {
+        title: rest.title || "",
+        description: rest.description || "",
+        eventType: rest.eventType,
+        startDate: rest.startDate || "",
+        endDate: rest.endDate || "",
+        organization: rest.organization || "",
+        hardSkills: rest.hardSkills || [],
+        position: rest.position || "",
+        createdAt: rest.createdAt || "",
+      };
     }
     return defaultValues;
   });
-  
+  const validateForm = (): EventFormErrors => {
+    const nextErrors: EventFormErrors = {};
+
+    if (!formData.title.trim()) {
+      nextErrors.title = "Обязательное поле";
+    }
+
+    if (!formData.description.trim()) {
+      nextErrors.description = "Обязательное поле";
+    }
+
+    if (formData.eventType === undefined || formData.eventType === null) {
+      nextErrors.eventType = "Обязательное поле";
+    }
+
+    if (!formData.startDate) {
+      nextErrors.startDate = "Обязательное поле";
+    }
+
+    if (!formData.endDate) {
+      nextErrors.endDate = "Обязательное поле";
+    }
+
+    if (!formData.organization.trim()) {
+      nextErrors.organization = "Обязательное поле";
+    }
+
+    if (!formData.position.trim()) {
+      nextErrors.position = "Обязательное поле";
+    }
+
+    if (formData.startDate && formData.endDate) {
+      if (new Date(formData.endDate) < new Date(formData.startDate)) {
+        nextErrors.endDate = "Дата окончания не может быть раньше даты начала";
+      }
+    }
+
+    return nextErrors;
+  };
 
   const isSubmit = createMutation.isPending || updateMutation.isPending;
 
@@ -54,6 +111,15 @@ export const useEventForm = (initialData?: EventItem) => {
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+
+    if (isRequiredField(name as keyof FormValues)) {
+      setErrors((prev) => {
+        if (!prev[name as keyof EventFormErrors]) return prev;
+        const next = { ...prev };
+        delete next[name as keyof EventFormErrors];
+        return next;
+      });
+    }
   };
 
   const handleSkillsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -67,10 +133,14 @@ export const useEventForm = (initialData?: EventItem) => {
     startDate: data.startDate ? new Date(data.startDate).toISOString() : "",
     endDate: data.endDate ? new Date(data.endDate).toISOString() : "",
   });
-  
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const validationErrors = validateForm();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
     try {
       if (initialData?.id) {
         const payload = valDate(formData);
@@ -87,7 +157,6 @@ export const useEventForm = (initialData?: EventItem) => {
     } catch (error) {
       console.log(error);
     }
-    navigate(-1);
   };
 
   const handleDelete = async () => {
@@ -96,13 +165,13 @@ export const useEventForm = (initialData?: EventItem) => {
       navigate(-1);
     }
   };
-    const handleEdit = () => {
-      navigate("edit");
-    };
-  
+  const handleEdit = () => {
+    navigate("edit");
+  };
 
   return {
     formData,
+    errors,
     handleChange,
     handleSkillsChange,
     handleTextareaChange,

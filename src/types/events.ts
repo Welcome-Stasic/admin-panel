@@ -14,8 +14,19 @@ export type EventItem = {
   type?: string;
   createdAt: string;
 };
+export type FormValues = {
+  title: string;
+  description: string;
+  eventType: number;
+  startDate: string;
+  endDate: string;
+  organization: string;
+  hardSkills: string[];
+  position: string;
+  createdAt: string;
+};
+
 type eventType = number | undefined;
-export type FormValues = Omit<EventItem, "id">;
 
 export const eventTypeMap: Record<number, string> = {
   0: "События",
@@ -80,4 +91,40 @@ export const eventFieldsConfig: Record<number, IField[]> = {
     { name: "endDate", label: "Дата окончания", type: "datetime-local" },
     { name: "description", label: "Описание", type: "textarea" },
   ],
+};
+
+export type RequiredEventField =
+  | "title"
+  | "description"
+  | "eventType"
+  | "startDate"
+  | "endDate"
+  | "organization"
+  | "position";
+
+export type EventFormErrors = {
+  title?: string;
+  description?: string;
+  eventType?: string;
+  startDate?: string;
+  endDate?: string;
+  organization?: string;
+  position?: string;
+  hardSkills?: string;
+};
+
+export const requiredFields: RequiredEventField[] = [
+  "title",
+  "description",
+  "eventType",
+  "startDate",
+  "endDate",
+  "organization",
+  "position",
+];
+
+export const isRequiredField = (
+  key: keyof FormValues,
+): key is RequiredEventField => {
+  return requiredFields.includes(key as RequiredEventField);
 };

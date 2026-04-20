@@ -3,13 +3,14 @@ import {
   eventFieldsConfig,
   eventTypeMap,
   type EventItem,
-  type IField,
 } from "../../../types/events";
-import * as S from "../../../styles/login.style";
+import * as S from "../../../styles/style.eventsForm.ts";
+import { useEventFormRender } from "../../../hooks/events/useEventFormRender.tsx";
 
 export const FormSection = ({ data }: { data?: EventItem }) => {
   const {
     formData,
+    errors,
     handleChange,
     handleSkillsChange,
     handleTextareaChange,
@@ -19,65 +20,39 @@ export const FormSection = ({ data }: { data?: EventItem }) => {
     isDelete,
   } = useEventForm(data);
 
+  const { focusedField, setFocusedField, renderField } = useEventFormRender(
+    formData,
+    errors,
+    handleTextareaChange,
+    handleInputChange,
+    handleSkillsChange,
+  );
+
   const fields = eventFieldsConfig[formData.eventType] || [];
-
-  const renderField = (field: IField) => {
-    const props = {
-      name: field.name,
-      onChange: field.type === "skills" ? handleSkillsChange : handleChange,
-      value:
-        field.type === "skills"
-          ? (formData.hardSkills || []).join(", ")
-          : (formData[field.name]?.toString() ?? ""),
-      valEmpty: formData[field.name] != null,
-    };
-
-    switch (field.type) {
-      case "textarea":
-        return <S.Textarea {...props} onChange={handleTextareaChange} />;
-      case "datetime-local":
-        return (
-          <S.Input
-            type="datetime-local"
-            {...props}
-            onChange={handleInputChange}
-          />
-        );
-      case "skills":
-        return <S.Input type="text" {...props} onChange={handleSkillsChange} />;
-      default:
-        return <S.Input type="text" {...props} onChange={handleInputChange} />;
-    }
-  };
-
   return (
-    <form
-      style={{
-        width: "100%",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
-        // paddingBottom: "151px",
-        marginTop: "80px",
-      }}
-      onSubmit={handleSubmit}
-    >
+    <S.FormEvent onSubmit={handleSubmit}>
       <S.ImageContainer>
-        <S.Image></S.Image>
-        <S.Image></S.Image>
-        <S.Image></S.Image>
-        <S.Image></S.Image>
+        <S.Image />
+        <S.Image />
+        <S.Image />
+        <S.Image />
       </S.ImageContainer>
-      <div style={{ width: "100%", maxWidth: "1120px" }}>
-        <S.InputWrapper>
-          <S.Label>Тип события</S.Label>
+      <S.FormContainer>
+        <S.Field>
+          <S.FieldLabel
+            isFocused={focusedField === "eventType"}
+            hasError={!!errors.eventType}
+          >
+            Тип события
+          </S.FieldLabel>
           <S.Select
-            valEmpty={formData.eventType != null}
-            event={true}
             name="eventType"
             value={formData.eventType}
             onChange={handleChange}
+            onFocus={() => setFocusedField("eventType")}
+            onBlur={() => setFocusedField(null)}
+            isFocused={focusedField === "eventType"}
+            hasError={!!errors.eventType}
           >
             {Object.entries(eventTypeMap).map(([key, label]) => (
               <option key={key} value={Number(key)}>
@@ -85,23 +60,24 @@ export const FormSection = ({ data }: { data?: EventItem }) => {
               </option>
             ))}
           </S.Select>
-        </S.InputWrapper>
+        </S.Field>
 
         {fields.map((field) => (
-          <S.InputWrapper key={field.name}>
-            <S.Label>{field.label}</S.Label>
+          <S.Field key={field.name}>
+            <S.FieldLabel
+              isFocused={focusedField === field.name}
+              hasError={!!errors[field.name as keyof typeof errors]}
+            >
+              {field.label}
+            </S.FieldLabel>
             {renderField(field)}
-          </S.InputWrapper>
+          </S.Field>
         ))}
 
-        <S.SubmitButton
-          event={true}
-          type="submit"
-          disabled={isSubmit || isDelete}
-        >
+        <S.SubmitButton type="submit" disabled={isSubmit || isDelete}>
           {isSubmit ? "Сохранение..." : "Сохранить"}
         </S.SubmitButton>
-      </div>
-    </form>
+      </S.FormContainer>
+    </S.FormEvent>
   );
 };
