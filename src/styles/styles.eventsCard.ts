@@ -23,6 +23,17 @@ export const EventsTimer = styled.div`
   font-size: 16px;
   font-weight: 600;
 `;
+export const EventsIsNow = styled.div`
+  position: absolute;
+  top: 64px;
+  right: 16px;
+  z-index: 21;
+  padding: 4px 8px;
+  border-radius: 10px;
+  background-color: #d9ebfff2;
+  font-size: 16px;
+  font-weight: 600;
+`;
 export const EventCardContainer = styled.div`
   min-width: 360px;
   max-width: 360px;

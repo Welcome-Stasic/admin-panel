@@ -9,10 +9,11 @@ import { getTimeToStart } from "../../utils/getTimeToStart";
 type EventCardProps = EventItem;
 
 const EventCard: React.FC<EventCardProps> = observer(
-  ({ id, title, type, startDate, imageUrl }) => {
+  ({ id, title, type, startDate, imageUrl, createdAt }) => {
     const navigate = useNavigate();
     const [timeRemaining, setTimeRemaining] = useState<string>("");
-
+    const isNewEvent: boolean =
+      Date.now() - new Date(createdAt).getTime() < 24 * 60 * 60 * 1000;
     useEffect(() => {
       const updateTimer = () => {
         setTimeRemaining(getTimeToStart(startDate));
@@ -25,6 +26,7 @@ const EventCard: React.FC<EventCardProps> = observer(
     return (
       <S.EventCardContainer onClick={() => navigate(`/events/${id}`)}>
         <S.EventsTimer>{timeRemaining}</S.EventsTimer>
+        {isNewEvent ?? <S.EventsIsNow>Now</S.EventsIsNow>}
         <S.EventImage imageUrl={imageUrl} eventType={type ? type : ""} />
         <S.EventInfo>
           <S.EventTitle>{title}</S.EventTitle>

@@ -8,7 +8,7 @@ export const Overlay = styled.div`
 `;
 
 export const ModalContainer = styled.div`
-  padding: 20px 60px;
+  padding: 20px;
   position: fixed;
   right: 15%;
   top: 184px;

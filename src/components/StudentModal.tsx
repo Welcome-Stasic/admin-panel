@@ -6,6 +6,7 @@ import DeleteIcon from "../assets/delete.svg";
 import PlusIconSrc from "../assets/plus-icon.svg";
 
 import { useStudentModal } from "../hooks/account/useStudentModal";
+import { Loader } from "./loader";
 
 // import AvatarSrc from "../assets/Avatar.png";
 type ModalMode = "create" | "details";
@@ -18,9 +19,10 @@ interface Props {
   studentId?: string | null;
 }
 
-const directionOptions: { value: 0 | 1; label: string }[] = [
+const directionOptions: { value: 0 | 1 | 2; label: string }[] = [
   { value: 0, label: "Frontend" },
-  { value: 1, label: "UX/UI" },
+  { value: 1, label: "Backend" },
+  { value: 2, label: "UX/UI" },
 ];
 
 const StudentModal: React.FC<Props> = ({
@@ -106,7 +108,7 @@ const StudentModal: React.FC<Props> = ({
               </HeaderActions>
             )}
           </ModalHeader>
-          {isLoading && <div>Загрузка...</div>}
+          {isLoading && <Loader />}
           {!!error && <div>{error}</div>}
           {!isLoading && !error && (
             <>

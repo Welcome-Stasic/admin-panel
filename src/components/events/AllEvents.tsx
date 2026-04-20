@@ -40,13 +40,17 @@ const AllEvents = observer(() => {
         <TypeEventsContainer>
           <TypesEvent>
             {allTypes.map((type) => (
-              <TypeItem
+              <TypeItemWrapper
                 key={type}
-                active={type === typeItems}
-                onClick={() => handleType(type)}
+                className={type === typeItems ? "active" : ""}
               >
-                {type}
-              </TypeItem>
+                <TypeItem
+                  active={type === typeItems}
+                  onClick={() => handleType(type)}
+                >
+                  {type}
+                </TypeItem>
+              </TypeItemWrapper>
             ))}
           </TypesEvent>
         </TypeEventsContainer>
@@ -72,7 +76,30 @@ const TypeEventsContainer = styled.div`
   justify-content: center;
   margin-bottom: 20px;
 `;
+const TypeItemWrapper = styled.div`
+  display: flex;
+  align-items: center;
+  &::after {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 12px;
+    background: #00000026;
+  }
+  &:last-child::after {
+    display: none;
+  }
+
+  &.active::after {
+    display: none;
+  }
+  &:has(+ .active)::after {
+    display: none;
+  }
+`;
 const TypesEvent = styled.div`
+  border-radius: 10px;
+  background: #f4f4f7;
   padding: 5px;
   display: flex;
 `;

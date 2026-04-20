@@ -20,12 +20,13 @@ export const formatDateRange = (start: string, end: string): string => {
 
   const startDay = startDate.getDate();
   const endDay = endDate.getDate();
+  const startMonth = months[startDate.getMonth()];
   const endMonth = months[endDate.getMonth()];
-
+  if (startDate.toDateString() === endDate.toDateString()) {
+    return `${startDay} ${startMonth}`;
+  }
   if (startDate.getMonth() === endDate.getMonth()) {
     return `с ${startDay} по ${endDay} ${endMonth}`;
-  } else {
-    const startMonth = months[startDate.getMonth()];
-    return `с ${startDay} ${startMonth} по ${endDay} ${endMonth}`;
   }
+  return `с ${startDay} ${startMonth} по ${endDay} ${endMonth}`;
 };

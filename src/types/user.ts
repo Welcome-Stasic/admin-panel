@@ -42,7 +42,7 @@ export type UserFormValues = {
   portfolioLink: string;
   isSubscribedToNotifications: boolean;
   age: number | null;
-  directions: (0 | 1)[];
+  directions: (0 | 1 | 2)[];
   course: 1 | 2 | 3 | 4;
   skills: string[];
   userRole: 0 | 1 | 2;

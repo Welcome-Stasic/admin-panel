@@ -156,7 +156,7 @@ export const useStudentModal = ({
     }
   };
 
-  const toggleDirection = (direction: 0 | 1) => {
+  const toggleDirection = (direction: 0 | 1 | 2) => {
     if (isViewMode) {
       return;
     }

@@ -101,15 +101,6 @@ export const FormSection = ({ data }: { data?: EventItem }) => {
         >
           {isSubmit ? "Сохранение..." : "Сохранить"}
         </S.SubmitButton>
-        {/* {data?.id && (
-            <button
-              type="button"
-              onClick={handleDelete}
-              disabled={isSubmit || isDelete}
-            >
-              {isDelete ? "Удаление..." : "Удалить"}
-            </button>
-          )} */}
       </div>
     </form>
   );

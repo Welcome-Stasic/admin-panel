@@ -12,6 +12,7 @@ export type EventItem = {
   tags?: string[];
   imageUrl?: string;
   type?: string;
+  createdAt: string;
 };
 type eventType = number | undefined;
 export type FormValues = Omit<EventItem, "id">;

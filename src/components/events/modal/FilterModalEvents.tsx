@@ -105,7 +105,7 @@ export const FilterModalEvents = ({ isOpen, onClose }: PropsModal) => {
               type="date"
               value={startDate || ""}
               onChange={(e) => setStartDate(e.target.value)}
-              placeholder="дд.мм.гггг"
+              placeholder=""
             />
             <S.Label>Начало</S.Label>
             {/* <S.CalendarIconWrapper>
@@ -117,7 +117,7 @@ export const FilterModalEvents = ({ isOpen, onClose }: PropsModal) => {
               type="date"
               value={endDate || ""}
               onChange={(e) => setEndDate(e.target.value)}
-              placeholder="дд.мм.гггг"
+              placeholder=""
             />
             <S.Label>Завершение</S.Label>
             {/* <S.CalendarIconWrapper>
