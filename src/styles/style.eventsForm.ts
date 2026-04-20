@@ -8,10 +8,11 @@ export const FormContainer = styled.div`
 export const FormEvent = styled.form`
   width: 100%;
   display: flex;
-  flexdirection: column;
-  justifycontent: center;
-  alignitems: center;
-  margintop: 80px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 80px;
+  margin-bottom: 80px;
 `;
 
 export const Field = styled.div`

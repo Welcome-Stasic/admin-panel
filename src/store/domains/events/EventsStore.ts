@@ -39,11 +39,16 @@ class EventsStore {
   get filteredEvents(): EventItem[] {
     let base = this.events;
     const type = this.currentType;
+    const now = Date.now();
 
     if (type === "Архив") {
       base = this.eventsArchive;
     } else if (type !== "Все") {
-      base = this.events.filter((e) => e.type === type);
+      base = this.events.filter(
+        (e) => e.type === type && new Date(e.startDate).getTime() >= now,
+      );
+    } else {
+      base = this.events.filter((e) => new Date(e.startDate).getTime() >= now);
     }
 
     let result = base;
@@ -78,6 +83,7 @@ class EventsStore {
 
     return result;
   }
+
   getEventById(id: string): EventItem | undefined {
     return this.events.find((i) => i.id === id);
   }

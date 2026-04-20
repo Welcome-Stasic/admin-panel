@@ -10,14 +10,14 @@ export const useAllEvents = () => {
   const navigate = useNavigate();
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [typeItems, setTypeItems] = useQueryState("type", {
-    defaultValue: "События",
+    defaultValue: "Все",
   });
   const [searchQuery, setSearchQuery] = useQueryState("search", {
     defaultValue: "",
   });
 
   useEffect(() => {
-    eventsStore.setCurrentType(typeItems || "События");
+    eventsStore.setCurrentType(typeItems || "Все");
   }, [typeItems, eventsStore]);
 
   useEffect(() => {
