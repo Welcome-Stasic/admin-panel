@@ -54,7 +54,7 @@ class EventsStore {
     let result = base;
 
     if (this.filterTypes.length > 0) {
-      result = result.filter((e) => this.filterTypes.includes(e.type));
+      result = result.filter((e) => this.filterTypes.includes(e.type || ""));
     }
 
     if (this.filterStartDate) {

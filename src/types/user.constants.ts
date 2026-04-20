@@ -3,6 +3,7 @@ import type { Course, Direction, UserRole } from "./user";
 export const DIRECTION_LABELS: Record<Direction, string> = {
   0: "Frontend",
   1: "Backend",
+  2: "UX/UI",
 };
 
 export const COURSE_LABELS: Record<Course, string> = {
