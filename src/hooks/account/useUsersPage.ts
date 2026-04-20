@@ -26,6 +26,20 @@ const matchesFilters = (user: UserDto, filters: UsersFilters): boolean => {
   return matchesProject && matchesCourse && matchesDirection;
 };
 
+const matchesSearch = (user: UserDto, searchQuery: string): boolean => {
+  if (!searchQuery.trim()) return true;
+
+  const query = searchQuery.toLowerCase().trim();
+  const fullName =
+    `${user.name} ${user.surname} ${user.patronymic || ""}`.toLowerCase();
+
+  return (
+    fullName.includes(query) ||
+    user.email.toLowerCase().includes(query) ||
+    user.username.toLowerCase().includes(query)
+  );
+};
+
 type ModalMode = "create" | "details";
 
 export const useUsersPage = () => {
@@ -50,9 +64,14 @@ export const useUsersPage = () => {
   const [modalMode, setModalMode] = useState<ModalMode>("create");
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
 
+  const searchedUsers = useMemo(
+    () => users.filter((user) => matchesSearch(user, searchQuery)),
+    [users, searchQuery],
+  );
+
   const filteredUsers = useMemo(
-    () => users.filter((user) => matchesFilters(user, filters)),
-    [users, filters],
+    () => searchedUsers.filter((user) => matchesFilters(user, filters)),
+    [searchedUsers, filters],
   );
 
   const tableRows = useMemo(
@@ -63,6 +82,11 @@ export const useUsersPage = () => {
   const totalPages = Math.ceil(tableRows.length / ITEMS_PER_PAGE);
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const currentRows = tableRows.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    setCurrentPage(1);
+  };
 
   const openCreateModal = () => {
     setModalMode("create");
@@ -107,6 +131,9 @@ export const useUsersPage = () => {
     isUserModalOpen,
     modalMode,
     selectedUserId,
+
+    searchQuery,
+    handleSearchChange,
 
     openFilterModal,
     closeFilterModal,

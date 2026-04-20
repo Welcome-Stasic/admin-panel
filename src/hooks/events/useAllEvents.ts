@@ -12,10 +12,17 @@ export const useAllEvents = () => {
   const [typeItems, setTypeItems] = useQueryState("type", {
     defaultValue: "События",
   });
+  const [searchQuery, setSearchQuery] = useQueryState("search", {
+    defaultValue: "",
+  });
 
   useEffect(() => {
     eventsStore.setCurrentType(typeItems || "События");
   }, [typeItems, eventsStore]);
+
+  useEffect(() => {
+    eventsStore.setSearchQuery(searchQuery || "");
+  }, [searchQuery, eventsStore]);
 
   const allTypes = [
     "Все",
@@ -32,6 +39,14 @@ export const useAllEvents = () => {
       setTypeItems(type);
     },
     [setTypeItems],
+  );
+
+  const handleSearchChange = useCallback(
+    (value: string) => {
+      setSearchQuery(value);
+      eventsStore.setPage(1);
+    },
+    [setSearchQuery, eventsStore],
   );
 
   const openFilter = useCallback(() => setIsFilterOpen(true), []);
@@ -52,5 +67,7 @@ export const useAllEvents = () => {
     closeFilter,
     goToCreateEvent,
     eventsStore,
+    searchQuery,
+    handleSearchChange,
   };
 };

@@ -9,6 +9,7 @@ class EventsStore {
   currentType: string = "Все";
   currentPage: number = 1;
   itemsPerPage: number = 6;
+  searchQuery: string = "";
 
   constructor() {
     makeAutoObservable(this);
@@ -64,6 +65,15 @@ class EventsStore {
           : new Date(e.startDate).getTime();
         return eventEnd <= end;
       });
+    }
+
+    if (this.searchQuery) {
+      const query = this.searchQuery.toLowerCase().trim();
+      result = result.filter(
+        (e) =>
+          e.title.toLowerCase().includes(query) ||
+          (e.description && e.description.toLowerCase().includes(query)),
+      );
     }
 
     return result;
@@ -124,6 +134,10 @@ class EventsStore {
     if (page >= 1 && page <= this.totalPages) {
       this.currentPage = page;
     }
+  }
+  setSearchQuery(query: string) {
+    this.searchQuery = query;
+    this.currentPage = 1;
   }
 }
 export default EventsStore;

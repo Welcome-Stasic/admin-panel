@@ -6,8 +6,8 @@ import PlusIconSrc from "../assets/plus.svg";
 interface HeaderProps {
   title: string;
   textButton: string;
-  // searchValue: string;
-  // onSearchChange: (value: string) => void;
+  searchValue: string;
+  onSearchChange: (value: string) => void;
   onClickFilter: () => void;
   onClickAddModal: () => void;
 }
@@ -15,8 +15,8 @@ interface HeaderProps {
 export const HeaderPage = ({
   title,
   textButton,
-  // searchValue,
-  // onSearchChange,
+  searchValue,
+  onSearchChange,
   onClickFilter,
   onClickAddModal,
 }: HeaderProps) => {
@@ -32,8 +32,8 @@ export const HeaderPage = ({
               </S.SearchIconWrapper>
               <S.SearchInput
                 placeholder="Поиск"
-                // value={searchValue}
-                // onChange={(e) => onSearchChange(e.target.value)}
+                value={searchValue}
+                onChange={(e) => onSearchChange(e.target.value)}
               />
             </S.SearchWrapper>
 

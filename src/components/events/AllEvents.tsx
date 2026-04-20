@@ -22,6 +22,8 @@ const AllEvents = observer(() => {
     closeFilter,
     goToCreateEvent,
     eventsStore,
+    searchQuery,
+    handleSearchChange,
   } = useAllEvents();
 
   if (isLoading) {
@@ -33,6 +35,8 @@ const AllEvents = observer(() => {
       <HeaderPage
         title="Ивенты"
         textButton="Создать ивент"
+        searchValue={searchQuery}
+        onSearchChange={handleSearchChange}
         onClickFilter={openFilter}
         onClickAddModal={goToCreateEvent}
       />

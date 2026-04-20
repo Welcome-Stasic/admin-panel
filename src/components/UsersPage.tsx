@@ -5,7 +5,6 @@ import FilterModal from "./FilterModal";
 import { HeaderPage } from "./HeaderPage";
 
 import { UsersTable } from "./users/UsersTable";
-import { UsersPagination } from "./users/UsersPagination";
 import { useUsersPage } from "../hooks/account/useUsersPage";
 import { Loader } from "./loader";
 
@@ -28,6 +27,9 @@ const UsersPage: React.FC = () => {
     modalMode,
     selectedUserId,
 
+    searchQuery,
+    handleSearchChange,
+
     openFilterModal,
     closeFilterModal,
     applyFilters,
@@ -44,8 +46,10 @@ const UsersPage: React.FC = () => {
       <HeaderPage
         title="Пользователи"
         textButton="Добавить пользователя"
+        searchValue={searchQuery}
+        onSearchChange={handleSearchChange}
         onClickFilter={openFilterModal}
-        onClickAddModal={openCreateModal} // 🔥
+        onClickAddModal={openCreateModal}
       />
 
       {isLoading && <Loader />}
