@@ -26,7 +26,7 @@ const EventCard: React.FC<EventCardProps> = observer(
     return (
       <S.EventCardContainer onClick={() => navigate(`/events/${id}`)}>
         <S.EventsTimer>{timeRemaining}</S.EventsTimer>
-        {isNewEvent ? <S.EventsIsNow>Now</S.EventsIsNow> : ""}
+        {isNewEvent ? <S.EventsIsNow>New</S.EventsIsNow> : ""}
         <S.EventImage imageUrl={imageUrl} eventType={type ? type : ""} />
         <S.EventInfo>
           <S.EventTitle>{title}</S.EventTitle>
