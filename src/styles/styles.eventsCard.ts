@@ -25,8 +25,8 @@ export const EventsTimer = styled.div`
 `;
 export const EventsIsNow = styled.div`
   position: absolute;
-  top: 64px;
-  right: 16px;
+  top: 16px;
+  left: 16px;
   z-index: 21;
   padding: 4px 8px;
   border-radius: 10px;
