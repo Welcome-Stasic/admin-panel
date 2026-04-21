@@ -161,9 +161,48 @@ export const ImageContainer = styled.div`
   margin-bottom: 40px;
 `;
 
-export const Image = styled.div`
+export const Image = styled.div<{ isEdit?: boolean }>`
   width: calc(50% - 10px);
   height: 206px;
   background-color: #ecf1ff;
   border-radius: 10px;
+  position: relative;
+
+  ${({ isEdit }) =>
+    isEdit &&
+    `
+    cursor: pointer;
+  `}
+`;
+export const PlusCircle = styled.div`
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 33px;
+  height: 33px;
+  background-color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0px 0px 0 rgba(0,0,0,0.04), 0 0px 1px 0 rgba(0,0,0,0.12);
+  
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    background-color: #007AFF;
+    border-radius: 1px;
+  }
+  
+  &::before {
+    width: 16px;
+    height: 2px;
+  }
+  
+  &::after {
+    width: 2px;
+    height: 16px;
+  }
 `;

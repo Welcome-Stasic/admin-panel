@@ -32,10 +32,18 @@ export const FormSection = ({ data }: { data?: EventItem }) => {
   return (
     <S.FormEvent onSubmit={handleSubmit}>
       <S.ImageContainer>
-        <S.Image />
-        <S.Image />
-        <S.Image />
-        <S.Image />
+        <S.Image isEdit={true}>
+          <S.PlusCircle />
+        </S.Image>
+        <S.Image isEdit={true}>
+          <S.PlusCircle />
+        </S.Image>
+        <S.Image isEdit={true}>
+          <S.PlusCircle />
+        </S.Image>
+        <S.Image isEdit={true}>
+          <S.PlusCircle />
+        </S.Image>
       </S.ImageContainer>
       <S.FormContainer>
         <S.Field>
