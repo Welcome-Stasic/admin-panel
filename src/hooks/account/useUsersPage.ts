@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useUsers } from "./useUsers";
 import type { UserDto, UsersFilters } from "../../types/user";
-import { getMockProject, mapUserToTableRow } from "../../types/user.mappers";
+import { mapUserToTableRow } from "../../types/user.mappers";
 
 const ITEMS_PER_PAGE = 10;
 
@@ -14,7 +14,7 @@ const defaultFilters: UsersFilters = {
 const matchesFilters = (user: UserDto, filters: UsersFilters): boolean => {
   const matchesProject =
     filters.projects.length === 0 ||
-    filters.projects.includes(getMockProject(user));
+    filters.projects.includes(user.project);
 
   const matchesCourse =
     filters.courses.length === 0 || filters.courses.includes(user.course);

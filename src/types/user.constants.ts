@@ -1,4 +1,4 @@
-import type { Course, Direction, UserRole } from "./user";
+import type { Course, Direction, Project, UserRole } from "./user";
 
 export const DIRECTION_LABELS: Record<Direction, string> = {
   0: "Frontend",
@@ -19,4 +19,9 @@ export const USER_ROLE_LABELS: Record<UserRole, string> = {
   2: "Администратор",
 };
 
-export const PROJECT_OPTIONS = ["ПАЗЛ", "КОД"] as const;
+export const PROJECT_OPTIONS: Project[] = [0, 1];
+
+export const PROJECT_LABELS: Record<Project, string> = {
+  0: "ПАЗЛ",
+  1: "КОД",
+};

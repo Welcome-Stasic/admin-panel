@@ -2,9 +2,12 @@
 import React, { useEffect, useState } from "react";
 import styled from "@emotion/styled";
 
-import type { Course, Direction, UsersFilters } from "../types/user";
-import { PROJECT_OPTIONS } from "../types/user.constants";
-import { DIRECTION_LABELS } from "../types/user.constants";
+import type { Course, Direction, Project, UsersFilters } from "../types/user";
+import {
+  DIRECTION_LABELS,
+  PROJECT_LABELS,
+  PROJECT_OPTIONS,
+} from "../types/user.constants";
 
 type FilterModalProps = {
   isOpen: boolean;
@@ -167,7 +170,7 @@ const FilterModal: React.FC<FilterModalProps> = ({
     return null;
   }
 
-  const handleToggleProject = (project: string) => {
+  const handleToggleProject = (project: Project) => {
     setDraft((prev) => ({
       ...prev,
       projects: toggleArrayValue(prev.projects, project),
@@ -228,7 +231,7 @@ const FilterModal: React.FC<FilterModalProps> = ({
                       <CheckboxBox checked={checked}>
                         {checked ? checkMark : null}
                       </CheckboxBox>
-                      <span>{project}</span>
+                      <span>{PROJECT_LABELS[project]}</span>
                     </OptionRow>
                   );
                 })}

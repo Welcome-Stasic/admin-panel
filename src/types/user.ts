@@ -1,6 +1,7 @@
 export type Direction = 0 | 1 | 2;
 export type Course = 1 | 2 | 3 | 4;
 export type UserRole = 0 | 1 | 2;
+export type Project = 0 | 1;
 
 export type UserDto = {
   id: string;
@@ -16,6 +17,9 @@ export type UserDto = {
   age?: number | null;
   directions: Direction[];
   course: Course;
+  project: Project;
+  group?: string | null;
+  phoneNumber?: string | null;
   skills: string[];
   userRole: UserRole;
   avatarUrl?: string | null;
@@ -42,15 +46,16 @@ export type UserFormValues = {
   portfolioLink: string;
   isSubscribedToNotifications: boolean;
   age: number | null;
-  directions: (0 | 1 | 2)[];
-  course: 1 | 2 | 3 | 4;
+  directions: Direction[];
+  course: Course;
+  project: Project;
   skills: string[];
-  userRole: 0 | 1 | 2;
+  userRole: UserRole;
   avatarUrl: string;
 };
 
 export type UsersFilters = {
-  projects: string[];
+  projects: Project[];
   courses: Course[];
   directions: Direction[];
 };
@@ -69,8 +74,9 @@ export type RegisterUserDto = {
   age: number | null;
   directions: Direction[];
   course: Course;
-  group: string;
-  phoneNumber: string;
+  project: Project;
+   group?: string | null;
+  phoneNumber?: string | null;
   skills: string[];
 };
 

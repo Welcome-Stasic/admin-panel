@@ -184,7 +184,7 @@ const StudentModal: React.FC<Props> = ({
                   </Field>
                 </FullWidthField>
 
-                <Grid>
+                <FieldWrapper>
                   <Field>
                     <FieldLabel isFocused={focusedField === "age"}>
                       Возраст
@@ -205,7 +205,23 @@ const StudentModal: React.FC<Props> = ({
                       placeholder=" "
                     />
                   </Field>
-
+                  <Field>
+                    <FieldLabel isFocused={focusedField === "project"}>
+                      Проект
+                    </FieldLabel>
+                    <Select
+                      value={formData.project}
+                      onChange={(e) =>
+                        updateField("project", Number(e.target.value) as 0 | 1)
+                      }
+                      onFocus={() => setFocusedField("project")}
+                      onBlur={() => setFocusedField(null)}
+                      disabled={isViewMode}
+                    >
+                      <option value={0}>ПАЗЛ</option>
+                      <option value={1}>КОД</option>
+                    </Select>
+                  </Field>
                   <Field>
                     <FieldLabel isFocused={focusedField === "course"}>
                       Курс
@@ -226,7 +242,8 @@ const StudentModal: React.FC<Props> = ({
                       <option value={4}>4 курс</option>
                     </Select>
                   </Field>
-
+                </FieldWrapper>
+                <Grid>
                   <Field>
                     <FieldLabel
                       isFocused={focusedField === "portfolioLink"}
@@ -487,7 +504,10 @@ const ConfirmDeleteBtn = styled.button`
   cursor: pointer;
   flex: 1;
 `;
-
+const FieldWrapper = styled.div`
+  display: flex;
+  gap: 20px;
+`;
 const ConfirmCancelBtn = styled.button`
   background: linear-gradient(135deg, #7086f3, #1e7ee8);
   color: white;
@@ -616,6 +636,7 @@ const FullWidth = styled.div`
 
 const Field = styled.div`
   position: relative;
+  width: 100%;
 `;
 
 const FieldLabel = styled.label<{ isFocused?: boolean; hasError?: boolean }>`

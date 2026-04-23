@@ -1,9 +1,13 @@
-import { COURSE_LABELS, DIRECTION_LABELS } from "./user.constants";
+import {
+  COURSE_LABELS,
+  DIRECTION_LABELS,
+  PROJECT_LABELS,
+} from "./user.constants";
 import type {
+  RegisterUserDto,
   UserDto,
   UserFormValues,
   UserTableRow,
-  RegisterUserDto,
 } from "./user";
 
 const capitalize = (value: string) =>
@@ -15,13 +19,9 @@ const normalizePersonField = (value: string) => capitalize(value);
 
 export const getUserFio = (user: UserDto): string =>
   [user.surname, user.name, user.patronymic]
-    .filter((v): v is string => Boolean(v))
+    .filter((value): value is string => Boolean(value))
     .map(capitalize)
     .join(" ");
-
-export const getMockProject = (user: UserDto): string => {
-  return user.course <= 2 ? "ПАЗЛ" : "КОД";
-};
 
 export const mapUserToTableRow = (user: UserDto): UserTableRow => {
   const directions = user.directions ?? [];
@@ -38,7 +38,7 @@ export const mapUserToTableRow = (user: UserDto): UserTableRow => {
     id: user.id,
     fio: getUserFio(user),
     username: user.username,
-    project: getMockProject(user),
+    project: PROJECT_LABELS[user.project] ?? "—",
     badges,
     age: user.age ?? null,
     telegramLink: user.telegramLink,
@@ -56,9 +56,10 @@ export const mapUserToFormValues = (user: UserDto): UserFormValues => ({
   portfolioLink: user.portfolioLink,
   isSubscribedToNotifications: user.isSubscribedToNotifications,
   age: user.age ?? null,
-  directions: user.directions,
+  directions: user.directions ?? [],
   course: user.course,
-  skills: user.skills,
+  project: user.project,
+  skills: user.skills ?? [],
   userRole: user.userRole,
   avatarUrl: user.avatarUrl ?? "",
 });
@@ -80,6 +81,7 @@ export const mapFormValuesToUserDto = (
   age: form.age,
   directions: form.directions,
   course: form.course,
+  project: form.project,
   skills: form.skills,
   userRole: form.userRole,
   avatarUrl: form.avatarUrl || null,
@@ -90,26 +92,17 @@ export const mapFormValuesToRegisterUserDto = (
 ): RegisterUserDto => ({
   username: form.username,
   email: form.email,
-
   password: "string",
-
-
   name: normalizePersonField(form.name),
   surname: normalizePersonField(form.surname),
   patronymic: normalizePersonField(form.patronymic),
-
   description: form.description,
   telegramLink: form.telegramLink,
   portfolioLink: form.portfolioLink,
-
   isSubscribedToNotifications: form.isSubscribedToNotifications,
   age: form.age,
-
   directions: form.directions,
   course: form.course,
-
-  group: "",
-  phoneNumber: "",
-
+  project: form.project,
   skills: form.skills,
 });

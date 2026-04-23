@@ -36,6 +36,7 @@ const createEmptyUserForm = (): UserFormValues => ({
   age: null,
   directions: [],
   course: 1,
+  project: 0,
   skills: [],
   userRole: 0,
   avatarUrl: "",
