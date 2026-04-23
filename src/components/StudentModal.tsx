@@ -242,6 +242,29 @@ const StudentModal: React.FC<Props> = ({
                       <option value={4}>4 курс</option>
                     </Select>
                   </Field>
+                  {isCreateMode && (
+                    <Field>
+                      <FieldLabel
+                        isFocused={focusedField === "password"}
+                        hasError={Boolean(errors.password)}
+                      >
+                        Пароль
+                      </FieldLabel>
+                      <Input
+                        type="text"
+                        value={formData.password}
+                        onChange={(e) =>
+                          updateField("password", e.target.value)
+                        }
+                        onFocus={() => setFocusedField("password")}
+                        onBlur={() => setFocusedField(null)}
+                        isFocused={focusedField === "password"}
+                        hasError={Boolean(errors.password)}
+                        disabled={isViewMode}
+                        placeholder=" "
+                      />
+                    </Field>
+                  )}
                 </FieldWrapper>
                 <Grid>
                   <Field>
@@ -264,7 +287,6 @@ const StudentModal: React.FC<Props> = ({
                       placeholder=" "
                     />
                   </Field>
-
                   <Field>
                     <FieldLabel
                       isFocused={focusedField === "username"}
@@ -283,7 +305,6 @@ const StudentModal: React.FC<Props> = ({
                       placeholder=" "
                     />
                   </Field>
-
                   <Field>
                     <FieldLabel
                       isFocused={focusedField === "email"}
@@ -302,7 +323,6 @@ const StudentModal: React.FC<Props> = ({
                       placeholder=" "
                     />
                   </Field>
-
                   <Field>
                     <FieldLabel
                       isFocused={focusedField === "telegramLink"}

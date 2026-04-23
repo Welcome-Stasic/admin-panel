@@ -26,6 +26,7 @@ type Params = {
 const createEmptyUserForm = (): UserFormValues => ({
   username: "",
   email: "",
+  password: "",
   name: "",
   surname: "",
   patronymic: "",
@@ -210,6 +211,10 @@ export const useStudentModal = ({
 
     if (!formData.email.trim()) {
       nextErrors.email = "Обязательное поле";
+    }
+
+    if (isCreateMode && !formData.password.trim()) {
+      nextErrors.password = "Обязательное поле";
     }
 
     if (!formData.name.trim()) {

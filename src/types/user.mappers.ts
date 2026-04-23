@@ -48,6 +48,7 @@ export const mapUserToTableRow = (user: UserDto): UserTableRow => {
 export const mapUserToFormValues = (user: UserDto): UserFormValues => ({
   username: user.username,
   email: user.email,
+  password: "",
   name: user.name,
   surname: user.surname,
   patronymic: user.patronymic ?? "",
@@ -92,7 +93,7 @@ export const mapFormValuesToRegisterUserDto = (
 ): RegisterUserDto => ({
   username: form.username,
   email: form.email,
-  password: "string",
+  password: form.password,
   name: normalizePersonField(form.name),
   surname: normalizePersonField(form.surname),
   patronymic: normalizePersonField(form.patronymic),

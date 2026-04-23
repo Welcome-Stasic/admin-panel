@@ -41,6 +41,7 @@ export type UserFormValues = {
   name: string;
   surname: string;
   patronymic: string;
+  password: string;
   description: string;
   telegramLink: string;
   portfolioLink: string;
@@ -75,7 +76,7 @@ export type RegisterUserDto = {
   directions: Direction[];
   course: Course;
   project: Project;
-   group?: string | null;
+  group?: string | null;
   phoneNumber?: string | null;
   skills: string[];
 };
@@ -83,6 +84,7 @@ export type RegisterUserDto = {
 export type RequiredUserField =
   | "username"
   | "email"
+  | "password"
   | "name"
   | "surname"
   | "portfolioLink"
