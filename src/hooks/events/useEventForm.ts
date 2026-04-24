@@ -6,6 +6,7 @@ import {
   type EventItem,
   type EventFormErrors,
   isRequiredField,
+  eventFieldsConfig,
 } from "../../types/events";
 import { useCreateEvent } from "./useCreateEvent";
 import { useChangeEvent } from "./useChangeEvent";
@@ -64,35 +65,35 @@ export const useEventForm = (initialData?: EventItem) => {
   });
   const validateForm = (): EventFormErrors => {
     const nextErrors: EventFormErrors = {};
+    const visibleFields =
+      eventFieldsConfig[formData.eventType]?.map((f) => f.name) || [];
 
-    if (!formData.title.trim()) {
+    if (visibleFields.includes("title") && !formData.title.trim()) {
       nextErrors.title = "Обязательное поле";
     }
-
-    if (!formData.description.trim()) {
+    if (visibleFields.includes("description") && !formData.description.trim()) {
       nextErrors.description = "Обязательное поле";
     }
 
     if (formData.eventType === undefined || formData.eventType === null) {
       nextErrors.eventType = "Обязательное поле";
     }
-
     if (!formData.startDate) {
       nextErrors.startDate = "Обязательное поле";
     }
-
     if (!formData.endDate) {
       nextErrors.endDate = "Обязательное поле";
     }
 
-    if (!formData.organization.trim()) {
+    if (
+      visibleFields.includes("organization") &&
+      !formData.organization.trim()
+    ) {
       nextErrors.organization = "Обязательное поле";
     }
-
-    if (!formData.position.trim()) {
+    if (visibleFields.includes("position") && !formData.position.trim()) {
       nextErrors.position = "Обязательное поле";
     }
-
     if (formData.startDate && formData.endDate) {
       if (new Date(formData.endDate) < new Date(formData.startDate)) {
         nextErrors.endDate = "Дата окончания не может быть раньше даты начала";
@@ -141,6 +142,7 @@ export const useEventForm = (initialData?: EventItem) => {
       setErrors(validationErrors);
       return;
     }
+    console.log("handleSubmit called");
     try {
       if (initialData?.id) {
         const payload = valDate(formData);

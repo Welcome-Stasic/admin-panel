@@ -17,7 +17,6 @@ export const FormSection = ({ data }: { data?: EventItem }) => {
     handleInputChange,
     handleSubmit,
     isSubmit,
-    isDelete,
   } = useEventForm(data);
 
   const { focusedField, setFocusedField, renderField } = useEventFormRender(
@@ -82,7 +81,7 @@ export const FormSection = ({ data }: { data?: EventItem }) => {
           </S.Field>
         ))}
 
-        <S.SubmitButton type="submit" disabled={isSubmit || isDelete}>
+        <S.SubmitButton type="submit" disabled={isSubmit}>
           {isSubmit ? "Сохранение..." : "Сохранить"}
         </S.SubmitButton>
       </S.FormContainer>

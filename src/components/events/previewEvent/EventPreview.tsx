@@ -3,38 +3,53 @@ import * as S from "../../../styles/login.style";
 import * as E from "../../../styles/style.previewEvent";
 import { useEventForm } from "../../../hooks/events/useEventForm";
 import styled from "@emotion/styled";
+import { useState } from "react";
+import { DeleteModal } from "../../deleteModal";
 
 export const EventPreview = ({ event }: { event: EventItem | undefined }) => {
   const { handleDelete, handleEdit, dateTimeDisplay } = useEventForm(event);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   return (
-    <E.PreviewPageWrapper>
-      <E.PreviewContent>
-        <S.ImageContainer>
-          <S.Image />
-          <S.Image />
-          <S.Image />
-          <S.Image />
-        </S.ImageContainer>
+    <>
+      <E.PreviewPageWrapper>
+        <E.PreviewContent>
+          <S.ImageContainer>
+            <S.Image />
+            <S.Image />
+            <S.Image />
+            <S.Image />
+          </S.ImageContainer>
 
-        <S.Title style={{ textAlign: "left", marginBottom: "26px" }}>
-          {event?.title}
-        </S.Title>
+          <S.Title style={{ textAlign: "left", marginBottom: "26px" }}>
+            {event?.title}
+          </S.Title>
 
-        {dateTimeDisplay && <E.DateTime>{dateTimeDisplay}</E.DateTime>}
+          {dateTimeDisplay && <E.DateTime>{dateTimeDisplay}</E.DateTime>}
 
-        <E.Description>{event?.description}</E.Description>
+          <E.Description>{event?.description}</E.Description>
 
-        <E.ButtonsContainer>
-          <DeleteBtn type="button" onClick={handleDelete}>
-            Удалить
-          </DeleteBtn>
-          <EditBtn type="button" onClick={handleEdit}>
-            Редактировать
-          </EditBtn>
-        </E.ButtonsContainer>
-      </E.PreviewContent>
-    </E.PreviewPageWrapper>
+          <E.ButtonsContainer>
+            <DeleteBtn type="button" onClick={() => setShowDeleteConfirm(true)}>
+              Удалить
+            </DeleteBtn>
+            <EditBtn type="button" onClick={handleEdit}>
+              Редактировать
+            </EditBtn>
+          </E.ButtonsContainer>
+        </E.PreviewContent>
+      </E.PreviewPageWrapper>
+      {showDeleteConfirm && (
+        <DeleteModal
+          setShowDeleteConfirm={setShowDeleteConfirm}
+          title="Удалить ивент?"
+          handleDelete={() => {
+            handleDelete();
+            setShowDeleteConfirm(false);
+          }}
+        />
+      )}
+    </>
   );
 };
 
