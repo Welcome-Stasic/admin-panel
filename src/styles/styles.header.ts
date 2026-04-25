@@ -48,9 +48,9 @@ export const SearchIconWrapper = styled.div`
 export const FilterButton = styled.button`
   width: 40px;
   height: 40px;
-  background: linear-gradient(to bottom, #1e7ee8, #3a55dd);
+  background: #007AFF;
   border: none;
-  border-radius: 12px;
+  border-radius: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -59,10 +59,10 @@ export const FilterButton = styled.button`
 
 export const AddButton = styled.button`
   height: 40px;
-  background: linear-gradient(135deg, #7086f3, #1e7ee8);
+  background: #007aff;
   color: white;
   border: none;
-  border-radius: 10px;
+  border-radius: 30px;
   padding: 0 16px;
   font-size: 14px;
   font-weight: 500;

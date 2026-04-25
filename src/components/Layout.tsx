@@ -74,6 +74,7 @@ export const Layout = observer(() => {
             </Link>
           ))}
         </S.BottomNav>
+        <S.PaginationBtn>
         <ChevronLeft
           onClick={handlePrev}
           disabled={eventsStore.currentPage <= 1}
@@ -82,6 +83,7 @@ export const Layout = observer(() => {
           onClick={handleNext}
           disabled={eventsStore.currentPage >= eventsStore.totalPages}
         />
+        </S.PaginationBtn>
       </S.Bottom>
     </>
   );
