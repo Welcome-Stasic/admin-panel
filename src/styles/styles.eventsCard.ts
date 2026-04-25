@@ -23,7 +23,7 @@ export const EventsTimer = styled.div`
   font-size: 16px;
   font-weight: 600;
 `;
-export const EventsIsNow = styled.div`
+export const EventsIsNew = styled.div`
   position: absolute;
   top: 16px;
   left: 16px;

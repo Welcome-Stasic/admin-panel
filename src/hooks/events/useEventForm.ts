@@ -135,15 +135,17 @@ export const useEventForm = (initialData?: EventItem) => {
     endDate: data.endDate ? new Date(data.endDate).toISOString() : "",
   });
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (
+    e: React.FormEvent,
+  ): Promise<EventItem | null> => {
     e.preventDefault();
     const validationErrors = validateForm();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
-      return;
+      return null;
     }
-    console.log("handleSubmit called");
     try {
+      let result: EventItem;
       if (initialData?.id) {
         const payload = valDate(formData);
         const eventToUpdate: EventItem = { ...payload, id: initialData.id };
@@ -151,20 +153,26 @@ export const useEventForm = (initialData?: EventItem) => {
           id: initialData.id,
           data: eventToUpdate,
         });
+        result = eventToUpdate;
       } else {
         const payload = valDate(formData);
-        await createMutation.mutateAsync(payload);
+        result = await createMutation.mutateAsync(payload);
       }
-      navigate(-1);
+      return result;
     } catch (error) {
-      console.log(error);
+      console.error(error);
+      return null;
     }
   };
 
-  const handleDelete = async () => {
-    if (initialData?.id) {
+  const handleDelete = async (): Promise<boolean> => {
+    if (!initialData?.id) return false;
+    try {
       await deleteMutation.mutateAsync(initialData.id);
-      navigate(-1);
+      return true;
+    } catch (error) {
+      console.error(error);
+      return false;
     }
   };
   const handleEdit = () => {

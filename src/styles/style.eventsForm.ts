@@ -186,23 +186,56 @@ export const PlusCircle = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0px 0px 0 rgba(0,0,0,0.04), 0 0px 1px 0 rgba(0,0,0,0.12);
-  
+  box-shadow:
+    0 0px 0px 0 rgba(0, 0, 0, 0.04),
+    0 0px 1px 0 rgba(0, 0, 0, 0.12);
+
   &::before,
   &::after {
-    content: '';
+    content: "";
     position: absolute;
-    background-color: #007AFF;
+    background-color: #007aff;
     border-radius: 1px;
   }
-  
+
   &::before {
     width: 16px;
     height: 2px;
   }
-  
+
   &::after {
     width: 2px;
     height: 16px;
+  }
+`;
+export const DeleteCircle = styled.div`
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 33px;
+  height: 33px;
+  background-color: #e53935;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+
+  &::before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 2px;
+    background: white;
+    transform: rotate(45deg);
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 2px;
+    background: white;
+    transform: rotate(-45deg);
   }
 `;

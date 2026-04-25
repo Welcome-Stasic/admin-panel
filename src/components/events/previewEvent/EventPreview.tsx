@@ -2,23 +2,48 @@ import type { EventItem } from "../../../types/events";
 import * as S from "../../../styles/login.style";
 import * as E from "../../../styles/style.previewEvent";
 import { useEventForm } from "../../../hooks/events/useEventForm";
+import { useEventImage } from "../../../hooks/events/useEventImage";
 import styled from "@emotion/styled";
 import { useState } from "react";
 import { DeleteModal } from "../../deleteModal";
+import { useNavigate } from "react-router-dom";
+import { ToastNotification } from "../../ToastNotification";
 
 export const EventPreview = ({ event }: { event: EventItem | undefined }) => {
   const { handleDelete, handleEdit, dateTimeDisplay } = useEventForm(event);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const navigate = useNavigate();
+  const [deleteToast, setDeleteToast] = useState<{
+    message: string;
+    type: "success" | "error";
+  } | null>(null);
+  const image1 = useEventImage(event?.id, 1);
+  const image2 = useEventImage(event?.id, 2);
+  const image3 = useEventImage(event?.id, 3);
+  const image4 = useEventImage(event?.id, 4);
+  const images = [image1, image2, image3, image4];
 
   return (
     <>
       <E.PreviewPageWrapper>
         <E.PreviewContent>
           <S.ImageContainer>
-            <S.Image />
-            <S.Image />
-            <S.Image />
-            <S.Image />
+            {images.map((query, idx) => (
+              <S.Image key={idx}>
+                {query.data && (
+                  <img
+                    src={query.data}
+                    alt={`event ${idx + 1}`}
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      borderRadius: "10px",
+                    }}
+                  />
+                )}
+              </S.Image>
+            ))}
           </S.ImageContainer>
 
           <S.Title style={{ textAlign: "left", marginBottom: "26px" }}>
@@ -43,9 +68,26 @@ export const EventPreview = ({ event }: { event: EventItem | undefined }) => {
         <DeleteModal
           setShowDeleteConfirm={setShowDeleteConfirm}
           title="Удалить ивент?"
-          handleDelete={() => {
-            handleDelete();
+          handleDelete={async () => {
+            const success = await handleDelete();
+            if (success) {
+              setDeleteToast({ message: "Событие удалено", type: "success" });
+            } else {
+              setDeleteToast({ message: "Ошибка при удалении", type: "error" });
+            }
             setShowDeleteConfirm(false);
+          }}
+        />
+      )}
+      {deleteToast && (
+        <ToastNotification
+          message={deleteToast.message}
+          type={deleteToast.type}
+          onClose={() => {
+            setDeleteToast(null);
+            if (deleteToast.type === "success") {
+              navigate(-1);
+            }
           }}
         />
       )}

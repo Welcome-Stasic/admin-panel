@@ -1,9 +1,18 @@
 import { getCurrentUser, signIn, signOut } from "./requests/auth";
-import { deleteUserById, getAllUsers, getUserById, registerUser, updateUser } from "./requests/users";
 import {
+  deleteUserById,
+  getAllUsers,
+  getUserById,
+  registerUser,
+  updateUser,
+} from "./requests/users";
+import {
+  addEventImage,
   changeEventById,
   createEvent,
   deleteEventById,
+  deleteEventImage,
+  getEventImage,
   getEvents,
   getEventsById,
 } from "./requests/events";
@@ -19,7 +28,7 @@ export const API = {
     getUserById,
     updateUser,
     registerUser,
-    deleteUserById
+    deleteUserById,
   },
   events: {
     getEvents,
@@ -27,5 +36,8 @@ export const API = {
     changeEventById,
     createEvent,
     deleteEventById,
+    addEventImage,
+    getEventImage,
+    deleteEventImage,
   },
 };

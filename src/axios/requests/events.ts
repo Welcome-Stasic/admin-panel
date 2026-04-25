@@ -1,9 +1,12 @@
 import type { EventItem, FormValues } from "../../types/events";
 import apiClient from "../axios";
 import {
+  ADD_EVENT_IMAGE,
   CREATE_EVENT,
   DELETE_EVENT,
+  DELETE_EVENT_IMAGE,
   GET_EVENT,
+  GET_EVENT_IMAGE,
   GET_EVENTS,
   UPDATE_EVENT,
 } from "../endpoints";
@@ -29,4 +32,40 @@ export const createEvent = async (data: FormValues): Promise<EventItem> => {
 };
 export const deleteEventById = async (id: string): Promise<void> => {
   await apiClient.delete(`${DELETE_EVENT}/${id}`);
+};
+export const addEventImage = async (
+  eventId: string,
+  index: number,
+  file: File,
+): Promise<void> => {
+  const formData = new FormData();
+  formData.append("file", file);
+  await apiClient.post(`${ADD_EVENT_IMAGE}/${eventId}/${index}`, formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+};
+
+export const getEventImage = async (
+  eventId: string,
+  index: number,
+): Promise<Blob | null> => {
+  try {
+    const response = await apiClient.get(
+      `${GET_EVENT_IMAGE}/${eventId}/${index}`,
+      {
+        responseType: "blob",
+      },
+    );
+    return response.data;
+  } catch (error: any) {
+    if (error.response?.status === 404) return null;
+    throw error;
+  }
+};
+
+export const deleteEventImage = async (
+  eventId: string,
+  index: number,
+): Promise<void> => {
+  await apiClient.delete(`${DELETE_EVENT_IMAGE}/${eventId}/${index}`);
 };
