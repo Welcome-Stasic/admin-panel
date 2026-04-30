@@ -53,24 +53,32 @@ export const Tr = styled.tr`
   }
 `;
 
-export const BadgeContainer = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: center;
-`;
-
 export const Badge = styled.span`
   background: #f2f2f3;
   color: #2f2f35;
   font-size: 13px;
   line-height: 1;
-  padding: 12px 16px;
+  padding: 12px 23px;
   border-radius: 10px;
   white-space: nowrap;
   font-weight: 600;
 `;
+export const TdBadges = styled.td`
+  max-width: 300px;
+  padding: 5px 16px;
+  border-bottom: 1px solid #aad3ff;
+  color: #111827;
+  font-size: 15px;
+  vertical-align: middle;
+`;
 
+export const BadgeContainer = styled.div`
+  display: flex;
+  gap: 14px;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+`;
 export const LinkIconWrapper = styled.a`
   display: inline-flex;
   align-items: center;
@@ -126,13 +134,13 @@ export const UsersTable: React.FC<UsersTableProps> = ({ rows, onRowClick }) => {
 
               <TdCenter>{row.project}</TdCenter>
 
-              <TdCenter>
+              <TdBadges>
                 <BadgeContainer>
                   {row.badges.map((badge, index) => (
                     <Badge key={`${badge}-${index}`}>{badge}</Badge>
                   ))}
                 </BadgeContainer>
-              </TdCenter>
+              </TdBadges>
 
               <TdCenter>
                 {row.telegramLink ? (
