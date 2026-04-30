@@ -29,7 +29,7 @@ export const NavItem = styled.button<{ active: boolean }>`
   border: none;
   border-radius: 99px;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 400;
   cursor: pointer;
   transition: all 0.25s ease;
   padding: ${(props) => (props.active ? "10px 12px 12px 10px" : "10px 10px 10px 10p")};
